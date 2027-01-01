@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{% assign stories = site.data.stories %}
+<header>
+  <a class="brand" href="#hello"><img src="{{ '/assets/sun.svg' | relative_url }}" alt="" width="31" height="31">emad.dev</a>
+  <div class="tools">
+    <span class="time"><span></span>Tehran <time></time></span>
+    <button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.5a8.5 8.5 0 1 0 0 17Z" fill="currentColor"/></svg>
+    </button>
+    <button class="index-trigger" hidden aria-haspopup="dialog" aria-controls="index">Index <i></i></button>
+  </div>
+</header>
+<dialog id="index" aria-label="Story index">
+  <div class="index-title">Emad Razavi <button aria-label="Close index" autofocus>Close ×</button></div>
+  <nav aria-label="Stories">
+    {% for story in stories %}
+    <a href="#{{ story.id }}"><span class="mono">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ story.title }}</a>
+    {% endfor %}
+  </nav>
+  <div class="links"><a href="https://github.com/{{ site.github_username }}?tab=repositories">All projects</a><a href="https://resanim.com/services/telegram">Telegram integration</a><a href="mailto:{{ site.email }}">Email</a></div>
+</dialog>
+<nav class="rail" aria-label="Jump to a story">
+  {% for story in stories %}
+  <a href="#{{ story.id }}" aria-label="{{ story.title }}" title="{{ story.title }}"{% if forloop.first %} aria-current="location"{% endif %}></a>
+  {% endfor %}
+</nav>
+<main>
+{% for story in stories %}
+{% assign n = forloop.index %}
+<section id="{{ story.id }}" aria-labelledby="heading-{{ n }}">
+  <div class="spread">
+    <div class="words">
+      {% if forloop.first %}
+      <h1 id="heading-1">{{ story.heading }}</h1>
+      {% else %}
+      <p class="eyebrow mono"><span>{{ n | prepend: '0' | slice: -2, 2 }}</span> {{ story.title }}</p>
+      <h2 id="heading-{{ n }}">{{ story.heading }}</h2>
+      {% endif %}
+      <p class="body">{{ story.body }}</p>
+      <div class="links">
+        {% if forloop.first %}<img src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Seyyed Emad Razavi" width="46" height="46">{% endif %}
+        {% for link in story.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}
+      </div>
+      {% if story.id == 'lately' %}
+      <aside aria-label="Recent public projects">
+        <p class="mono" id="feed-status">Selected repositories</p>
+        <ol id="repos">{% for repo in site.data.recent %}<li><a href="https://github.com/{{ site.github_username }}/{{ repo.name }}">{{ repo.name }}</a><time>{{ repo.date }}</time></li>{% endfor %}</ol>
+      </aside>
+      {% endif %}
+    </div>
+    <figure>
+      <img width="1260" height="1260" src="{{ '/assets/images/' | relative_url }}{{ n }}.webp" alt="{{ story.alt }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+    </figure>
+  </div>
+</section>
+{% endfor %}
+</main>
+<footer>
+  <a class="next" href="#calendar"><svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M10 2v19m-7-8 7 8 7-8"/></svg><span>Scroll for stories</span></a>
+  <button class="turn" hidden title="Rotate the miniature" aria-label="Drag to turn or click to rotate the miniature"><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.6" width="26" height="20" aria-hidden="true"><path d="M6 4c-9 4-2 10 8 10s17-6 8-10M10 10l5 4-5 4"/></svg>Drag to turn</button>
+  <span class="counter mono"><b>01</b> / {{ stories.size }}</span>
+</footer>
+<script src="{{ '/assets/js/story.js' | relative_url }}" type="module"></script>

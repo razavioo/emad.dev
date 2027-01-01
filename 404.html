@@ -1,15 +1,10 @@
 ---
-layout: page
+layout: default
 title: Page not found
-image:
 permalink: /404.html
 ---
-<div class="container">
-  <div class="row">
-    <div class="col col-12" style="text-align: center">
-      <h2>404</h2>
-      <p>The requested page could not be found.</p>
-      <p><a href="{{site.baseurl}}/">Back to the website</a></p>
-    </div>
-  </div>
-</div>
+<main class="missing">
+  <h1>Page <em>not found.</em></h1>
+  <p>That link may be out of date.</p>
+  <a href="{{ '/' | relative_url }}">Back to Emad’s desk</a>
+</main>

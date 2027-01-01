@@ -1,0 +1,80 @@
+- id: hello
+  title: The desk
+  heading: Hello, <br>I’m <em>Emad.</em>
+  body: I build software in Tehran. I started with Android apps. These days I lead AI at IranRebate and work on Kalahamoon and Resanim.
+  alt: My desk, a glass of tea and a view of Tehran over an open laptop.
+  links:
+    GitHub: https://github.com/razavioo
+    LinkedIn: https://www.linkedin.com/in/razavioo/
+- id: calendar
+  title: PersianDatePicker
+  heading: Pick <em>a date.</em>
+  body: I wanted a Persian calendar I could fit into all kinds of Android screens. That turned into PersianDatePicker. Then there was the question of picking a place. For that one, I built a map of Iran you could tap.
+  alt: A desk calendar open to Farvardin beside an Android phone.
+  links:
+    PersianDatePicker: https://github.com/razavioo/PersianDatePicker
+    The map: https://github.com/razavioo/iran-geographic-picker
+- id: kotlin
+  title: Kotlin Multiplatform
+  heading: Three years, <br><em>one codebase.</em>
+  body: At Partov Ertebat Saba, we had an Android project and a JVM project. Over three years we brought them together with Kotlin Multiplatform. A build that used to take fifteen minutes took less than five by the end.
+  alt: A wooden footbridge carrying an orange wire between a phone and a laptop.
+  links:
+    Read the story: https://medium.com/@razavioo/smooth-transition-from-android-and-jvm-to-kmp-a-three-year-journey-85ec700f9d44
+- id: mardomanim
+  title: Mardomanim
+  heading: A little from <br><em>each of us.</em>
+  body: At Mardomanim, people could chip in together to help someone out. I led a team of ten building the software behind it. My part included figuring out how to handle the payments and the rules for each campaign.
+  alt: A tiled courtyard with a small fountain, an open arch and parcels ready to go.
+  links:
+    My work history: https://www.linkedin.com/in/razavioo/
+- id: rtl
+  title: OpenCode RTL
+  heading: From right <br><em>to left.</em>
+  body: I’d be writing code in English and switch to Persian to ask a question. Suddenly the hard part was reading my own words in the terminal. So I made a small change to OpenCode that helps with Persian and Arabic.
+  alt: A cream desktop computer with right-aligned lines on its screen and an orange return key.
+  links:
+    OpenCode RTL: https://github.com/razavioo/opencode-rtl
+- id: kalahamoon
+  title: Kalahamoon
+  heading: “Does it come <br><em>in cream?”</em>
+  body: Take a pair of headphones in a shop window. To answer that one question, the shopkeeper has to check what’s left on the shelf. At Kalahamoon, we’re building an assistant that can look up the stock and draft a reply.
+  alt: A little headphone shop with an orange striped awning and boxes for delivery.
+  links:
+    Visit Kalahamoon: https://kalahamoon.com/
+    The browser extension: https://kalahamoon.com/fa/extension/
+- id: resanim
+  title: Resanim
+  heading: Where’s <em>my <br>parcel?</em>
+  body: In 2023 I wrote about a Telegram bot that echoed a message back. These days I work on Resanim. With one API, a shop can read a WooCommerce order, register the shipment and send the tracking code back through Telegram.
+  alt: A miniature switchboard connecting a parcel to a paper plane.
+  links:
+    Visit Resanim: https://resanim.com/
+    My Telegram bots: https://medium.com/@razavioo/building-dynamic-telegram-bots-with-kotlin-26b841966fbb
+- id: kasra
+  title: Kasra MCP
+  heading: How long did <br><em>I work today?</em>
+  body: When I joined a team that used Kasra Lite, I had to open a dashboard to check my hours. I wanted to ask the question right where I was writing code. That’s how I ended up building an MCP server for a time clock.
+  alt: A mechanical punch clock with a time card in the slot.
+  links:
+    Kasra MCP: https://github.com/razavioo/kasra-mcp-server
+    Liara MCP: https://github.com/razavioo/liara-mcp
+- id: lately
+  title: On my desk now
+  heading: A few <em>open tabs.</em>
+  body: One tab is Chidemoon, a place for home and kitchen ideas. Another is Design Journey, a guide I made for working through design problems with an AI assistant. Here’s what I’ve been pushing to GitHub.
+  alt: A pencil, a ladder and a wooden staircase leading up to an orange flag.
+  links:
+    Chidemoon: https://chidemoon.com/
+    Design Journey: https://razavioo.github.io/design-journey/
+- id: tea
+  title: Tea for two
+  heading: Tea <em>for two?</em>
+  body: I’ve mentored mobile developers through ADPList. If we were sitting down for tea, I’d ask what you’re working on. Show me the screen or the bit of Kotlin you’re stuck on.
+  alt: Two glasses of Persian tea, sugar cubes and a paper plane on a low table.
+  links:
+    Email me: mailto:razavioo@gmail.com
+    LinkedIn: https://www.linkedin.com/in/razavioo/
+    GitHub: https://github.com/razavioo
+    Medium: https://medium.com/@razavioo
+    X: https://x.com/razavioo

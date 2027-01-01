@@ -1,0 +1,14 @@
+{
+  "name": "emad-dev",
+  "private": true,
+  "scripts": {
+    "build": "esbuild studio/scene.js --bundle --minify --supported:template-literal=false --format=esm --outfile=assets/js/scene.js",
+    "test": "node studio/test.cjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "axe-core": "4.14.1"
+  }
+}

@@ -1,55 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.title }}</title>
-    <meta name="description" content="{{ site.description }}">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7ef">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }} · emad.dev</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/images/profile.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/sun.svg' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/instrument-serif-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>try { if (localStorage.getItem('theme-preference') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
 </head>
 <body>
-<button id="theme-toggle" class="theme-toggle" title="Toggle theme">
-    <!-- Icon will be handled by CSS or script -->
-</button>
-<main class="container">
-    {{ content }}
-</main>
-<script>
-  (function() {
-    const themeToggle = document.querySelector('#theme-toggle');
-    if (!themeToggle) {
-      return;
-    }
-
-    const docElement = document.documentElement;
-    const storageKey = 'theme-preference';
-    const sunIcon = `☀️`;
-    const moonIcon = `🌙`;
-
-    const getThemePreference = () => {
-      const storedPreference = localStorage.getItem(storageKey);
-      if (storedPreference) {
-        return storedPreference;
-      }
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    };
-
-    let currentTheme = getThemePreference();
-    docElement.setAttribute('data-theme', currentTheme);
-    themeToggle.textContent = currentTheme === 'dark' ? sunIcon : moonIcon;
-
-
-    themeToggle.addEventListener('click', () => {
-      currentTheme = docElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      docElement.setAttribute('data-theme', currentTheme);
-      localStorage.setItem(storageKey, currentTheme);
-      themeToggle.textContent = currentTheme === 'dark' ? sunIcon : moonIcon;
-    });
-  })();
-</script>
+  {{ content }}
 </body>
 </html>

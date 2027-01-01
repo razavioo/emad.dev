@@ -1,38 +1,29 @@
-# Emad.Dev - Personal Portfolio
+# emad.dev
 
-This is the repository for my personal portfolio website, [emad.dev](https://emad.dev). It's designed to be a clean, fast, and effective single-page showcase of my skills and experience as a Senior Mobile Developer.
+Ten short stories from Emad's desk in Tehran. GitHub Pages builds the root of `main` with Jekyll. The custom domain is in `CNAME`.
 
-## Tech Stack
+## Edit a story
 
-This site is intentionally kept simple and robust, built with:
+Change the English headings, copy, image descriptions and links in `_data/stories.yml`. Keep the section IDs stable for shared links. The dated list in `_data/recent.yml` is the fallback when the public GitHub API is unavailable.
 
-- **GitHub Pages:** For free, fast, and reliable hosting.
-- **Jekyll:** As the underlying static site generator.
-- **HTML & CSS:** For direct and precise control over the content and styling. No complex themes or frameworks are used.
+## Run locally
 
-## How It's Built
+Use Ruby 3.4 and Bundler.
 
-The entire portfolio is a single-page application. All content is managed within `index.md`, and all styling is controlled by `assets/css/style.css`. This minimalist approach ensures fast load times and easy maintenance.
+```sh
+bundle install
+bundle exec jekyll serve --host 127.0.0.1 --port 4187
+```
 
-### Key Files for Customization:
+With a local Chrome installation, run the browser checks in a second terminal.
 
-- `index.md`: Contains all the text content of the site, from the introduction to career highlights and projects.
-- `assets/css/style.css`: Holds all the styling rules, including colors, fonts, layout, and animations.
-- `_config.yml`: The main Jekyll configuration file for site-wide variables like title, description, and social links.
-- `assets/images/profile.jpg`: My profile picture.
-- `assets/files/Seyyed-Emad-Razavi-Resume.pdf`: My downloadable resume.
+```sh
+npm ci
+npm test
+```
 
-## Setting Up Your Own Version
+## Edit the models
 
-If you'd like to use this as a template for your own portfolio:
+The ten miniature scenes are made of Three.js geometry in `studio/scene.js`. Run `npm run build` after edits and commit the updated browser bundle in `assets/js/scene.js`. GitHub Pages serves the prebuilt bundle, local fonts and static WebP renders directly. The page uses a single WebGL canvas and switches back to the renders on context loss.
 
-1.  **Fork this repository.**
-2.  **Update `_config.yml`** with your personal information (name, email, GitHub username, etc.).
-3.  **Modify `index.md`** to reflect your own skills, experience, and projects.
-4.  **Replace the files** in the `assets/` directory with your own profile picture and resume PDF.
-5.  **Customize the look and feel** by editing `assets/css/style.css`.
-6.  **Enable GitHub Pages** in your repository settings. If you name your repository `{your-username}.github.io`, your site will be live at that URL.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Instrument Serif and DM Sans are distributed under their SIL Open Font Licenses in `assets/fonts`. The Three.js license is in `assets/js`.
